@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #050b14;
+  --surface: #0b1626;
+  --surface2: #0e1d33;
+  --text: #e6f4ff;
+  --dim: #8fb3cc;
+  --border: #1c3550;
+  --accent: #22d3ee;
+  --on-accent: #03202b;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #ef4444;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 80% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(700px 420px at -10% 30%, rgba(59, 130, 246, 0.12), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Rajdhani", system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: "Orbitron", "Rajdhani", system-ui, sans-serif;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* ---------- Robot face animations ---------- */
+@keyframes buddy-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+.eye-blink { animation: buddy-blink 4.2s infinite; transform-origin: center; }
+
+@keyframes buddy-nod {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(10px) rotate(2deg); }
+  55% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(10px) rotate(-2deg); }
+}
+.anim-nod { animation: buddy-nod 0.9s ease-in-out 2; }
+
+@keyframes buddy-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-9deg); }
+  45% { transform: rotate(9deg); }
+  70% { transform: rotate(-7deg); }
+  85% { transform: rotate(5deg); }
+}
+.anim-shake { animation: buddy-shake 0.8s ease-in-out 2; }
+
+@keyframes buddy-dance {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(-14px) rotate(-6deg); }
+  40% { transform: translateY(0) rotate(6deg); }
+  60% { transform: translateY(-14px) rotate(6deg); }
+  80% { transform: translateY(0) rotate(-6deg); }
+}
+.anim-dance { animation: buddy-dance 0.7s ease-in-out 4; }
+
+@keyframes buddy-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(38deg); }
+  55% { transform: rotate(-14deg); }
+  80% { transform: rotate(30deg); }
+}
+.anim-wave { animation: buddy-wave 0.6s ease-in-out 3; transform-origin: bottom left; }
+
+@keyframes buddy-talk {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1.25); }
+}
+.mouth-talk { animation: buddy-talk 0.28s ease-in-out infinite; transform-origin: center; }
+
+@keyframes buddy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.anim-float { animation: buddy-float 3.6s ease-in-out infinite; }
+
+@keyframes buddy-scan {
+  0% { top: 4%; }
+  50% { top: 88%; }
+  100% { top: 4%; }
+}
+.scan-line { animation: buddy-scan 2.6s ease-in-out infinite; }
+
+@keyframes buddy-eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar { animation: buddy-eq 0.5s ease-in-out infinite; transform-origin: bottom; }
+
+@keyframes buddy-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot { animation: buddy-pulse-dot 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eye-blink, .anim-nod, .anim-shake, .anim-dance, .anim-wave,
+  .mouth-talk, .anim-float, .scan-line, .eq-bar, .pulse-dot {
+    animation: none;
+  }
+}
